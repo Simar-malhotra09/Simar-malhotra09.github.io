@@ -489,9 +489,12 @@ INDEX_TEMPLATE = """\
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{title}</title>
   <meta name="description" content="Simar Malhotra's journal, projects, and writing.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&display=swap" rel="stylesheet">
   <style>
     * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-    body {{ font-family: monospace; min-height: 100vh; }}
+    body {{ font-family: "Spectral", Georgia, serif; min-height: 100vh; }}
     nav {{
       width: 180px;
       padding: 12px;
@@ -530,32 +533,9 @@ INDEX_TEMPLATE = """\
     main li {{ margin: 4px 0; }}
     main img {{ max-width: 100%; height: auto; }}
     main pre {{ background: #f5f5f5; padding: 10px 12px; margin: 6px 0; overflow-x: auto; }}
-    aside.pinned {{
-      width: 280px;
-      padding: 20px 0 40px 32px;
-      flex-shrink: 0;
-    }}
-    aside.pinned .aside-head {{
-      font-size: 10px;
-      color: #bbb;
-      letter-spacing: 0.5px;
-      text-transform: uppercase;
-      margin-top: 16px;
-      margin-bottom: 4px;
-    }}
-    aside.pinned .aside-head:first-child {{ margin-top: 0; }}
-    aside.pinned ul {{ list-style: none; }}
-    aside.pinned li {{ margin: 2px 0; }}
-    aside.pinned a {{ color: #999; text-decoration: none; font-size: 11px; }}
-    aside.pinned a:hover {{ text-decoration: underline; }}
     a {{ color: #0057b7; }}
     @media (max-width: 1020px) {{
       .layout {{ flex-direction: column; margin-right: 200px; }}
-      aside.pinned {{
-        width: auto;
-        padding: 16px 20px 40px 20px;
-        border-top: 1px solid #eee;
-      }}
     }}
     @media (max-width: 640px) {{
       nav {{
@@ -582,9 +562,6 @@ INDEX_TEMPLATE = """\
 {intro}
 {content}
     </main>
-    <aside class="pinned">
-{aside}
-    </aside>
   </div>
 </body>
 </html>
@@ -592,7 +569,7 @@ INDEX_TEMPLATE = """\
 
 
 def build_journal_index(
-    md_file: Path, title: str, aside_lines: list[str], output_path: Path
+    md_file: Path, title: str, page_links: list[tuple[str, str]], output_path: Path
 ) -> None:
     entries, intro = parse_journal(md_file)
     if not entries:
@@ -605,8 +582,10 @@ def build_journal_index(
     sidebar_lines = [
         '      <li class="nav-head">PAGES</li>',
         f'      <li><a href="{root_prefix}">home</a></li>',
-        '      <li class="nav-head">LOG</li>',
     ]
+    for label, href in page_links:
+        sidebar_lines.append(f'      <li><a href="{href}">{label}</a></li>')
+    sidebar_lines.append('      <li class="nav-head">LOG</li>')
     for ds, _ in entries:
         y, m, d = (int(x) for x in ds.split("/"))
         anchor = f"d-{y}-{m:02d}-{d:02d}"
@@ -626,7 +605,6 @@ def build_journal_index(
         sidebar="\n".join(sidebar_lines),
         intro=f'      <p id="intro">{intro}</p>' if intro.strip() else "",
         content="\n\n".join(content_blocks),
-        aside="\n".join(aside_lines),
     )
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
@@ -643,7 +621,7 @@ def build() -> None:
     build_journal_index(
         md_file,
         "log — 0saker",
-        public_aside("../writing/"),
+        [("writings", "../writing/writings.html")],
         DIR / "log" / "index.html",
     )
 
