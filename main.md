@@ -1,6 +1,6 @@
 ## 2026/12/02
 
-- [9:51pm] [Why do astrobiologists set requirements for life on exoplanets when we've never discovered life outside of Earth?](https://www.reddit.com/r/askscience/comments/27vi58/why_do_astrobiologists_set_requirements_for_life/)- This is such a fun reddit thread.
+- [9:51pm] [Why do astrobiologists set requirements for life on exoplanets when we've never discovered life outside of Earth?](https://www.reddit.com/r/askscience/comments/27vi58/why_do_astrobiologists_set_requirements_for_life/)- This is such a fun reddit thread. I found it when I was thinking about why the hell is liquid water taken as a uncompromisable requirement when talking about signs of extraterrestrial life .
 
 ## 2026/11/26:
 
