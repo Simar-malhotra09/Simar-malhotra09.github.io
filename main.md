@@ -5,7 +5,7 @@
 - [i1] [The Real Meaning of E=mc²](https://www.youtube.com/@pbsspacetime)
 - [i1] [The Concept of Mass - with Jim Baggott](https://www.youtube.com/@TheRoyalInstitution)
 - [i1] [Quantum Fields: The Real Building Blocks of the Universe - with David Tong](https://www.youtube.com/@TheRoyalInstitution)
-  source: [This reddit thread](https://www.reddit.com/r/AskPhysics/comments/d55lry/what_exactly_is_mass/) (2019)\
+  source: [This reddit thread](https://www.reddit.com/r/AskPhysics/comments/d55lry/what_exactly_is_mass/) (2019) \
 
 ## 2026/12/02
 
