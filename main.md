@@ -1,3 +1,12 @@
+## 2026/12/05
+
+- [8:52pm] Have you ever asked yourself "But what does mass _really_ mean?"? These might help:
+- [i1] [Origins of Mass](https://arxiv.org/abs/1206.7114)
+- [i1] [The Real Meaning of E=mc²](https://www.youtube.com/@pbsspacetime)
+- [i1] [The Concept of Mass - with Jim Baggott](https://www.youtube.com/@TheRoyalInstitution)
+- [i1] [Quantum Fields: The Real Building Blocks of the Universe - with David Tong](https://www.youtube.com/@TheRoyalInstitution)
+  source: [This reddit thread](https://www.reddit.com/r/AskPhysics/comments/d55lry/what_exactly_is_mass/)
+
 ## 2026/12/02
 
 - [9:51pm] [Why do astrobiologists set requirements for life on exoplanets when we've never discovered life outside of Earth?](https://www.reddit.com/r/askscience/comments/27vi58/why_do_astrobiologists_set_requirements_for_life/)- This is such a fun reddit thread. I found it when I was thinking about why the hell is liquid water taken as a uncompromisable requirement when talking about signs of extraterrestrial life .
