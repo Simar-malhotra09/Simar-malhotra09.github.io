@@ -1,10 +1,10 @@
 ## 2026/12/05
 
 - [8:52pm] Have you ever asked yourself "But what does mass _really_ mean?"? These might help:
-- [i1] [Origins of Mass](https://arxiv.org/abs/1206.7114)
-- [i1] [The Real Meaning of E=mc²](https://www.youtube.com/@pbsspacetime)
-- [i1] [The Concept of Mass - with Jim Baggott](https://www.youtube.com/@TheRoyalInstitution)
-- [i1] [Quantum Fields: The Real Building Blocks of the Universe - with David Tong](https://www.youtube.com/@TheRoyalInstitution) \
+- [i1] [Origins of Mass](https://arxiv.org/abs/1206.7114) (2012)
+- [i1] [The Real Meaning of E=mc²](https://youtu.be/Xo232kyTsO0?si=I34vUF3fW-7s_NPh) (2015)
+- [i1] [The Concept of Mass - with Jim Baggott](https://youtu.be/HfHjzomqbZc?si=a5l5qRaBqTjXKijs) (2017)
+- [i1] [Quantum Fields: The Real Building Blocks of the Universe - with David Tong](https://youtu.be/zNVQfWC_evg?si=DdwMlC8m0rriL_GC) (2017) \
   source: [This reddit thread](https://www.reddit.com/r/AskPhysics/comments/d55lry/what_exactly_is_mass/) (2019)
 
 ## 2026/12/02
