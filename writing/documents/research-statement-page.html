@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research statement</title>
+    <style>
+      :root {
+        color-scheme: light;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: #000;
+        font:
+          17px/1.65 Georgia,
+          "Times New Roman",
+          serif;
+      }
+      main {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 44px 26px 60px;
+      }
+      p {
+        margin: 0 0 1em;
+      }
+      h2 {
+        font-size: 1.19em;
+        line-height: 1.35;
+        margin: 2em 0 0.65em;
+      }
+      h3 {
+        font-size: 1em;
+        margin: 1em 0 0.35em;
+      }
+      a {
+        color: inherit;
+        text-underline-offset: 0.15em;
+        overflow-wrap: anywhere;
+      }
+      a.cite {
+        font-size: 0.83em;
+        white-space: nowrap;
+      }
+      details {
+        margin: -0.25em 0 1.15em;
+      }
+      summary {
+        cursor: pointer;
+        font-size: 0.91em;
+        width: fit-content;
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+      }
+      details > div {
+        margin: 0.65em 0 0 0.3em;
+        padding: 0.05em 0 0.05em 1em;
+        border-left: 1px solid #000;
+      }
+      details > div > :last-child {
+        margin-bottom: 0.1em;
+      }
+      blockquote {
+        margin: 0.7em 0;
+        font-style: italic;
+      }
+      ul {
+        margin: 0.45em 0 1em;
+        padding-left: 1.35em;
+      }
+      li {
+        margin-bottom: 0.35em;
+      }
+      .references {
+        padding-left: 2.3em;
+        font-size: 0.9em;
+      }
+      .references li {
+        padding-left: 0.15em;
+        margin-bottom: 0.8em;
+        scroll-margin-top: 1em;
+      }
+      .references li::marker {
+        content: "[" counter(list-item) "]  ";
+      }
+      .references li:target {
+        outline: 1px solid #000;
+        outline-offset: 5px;
+      }
+      :focus-visible {
+        outline: 2px solid #000;
+        outline-offset: 3px;
+      }
+      /* AI-assistance disclosure */
+      .ai-marker {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.05em;
+        height: 1.05em;
+        border: 1px solid currentColor;
+        border-radius: 50%;
+        margin-left: 0.3em;
+        vertical-align: 0.06em;
+        font: 700 0.82em/1 Arial, sans-serif;
+        text-decoration: none;
+        cursor: help;
+      }
+      .ai-disclosed-summary {
+        position: relative;
+      }
+      .ai-marker[data-tooltip]:hover::after,
+      .ai-marker[data-tooltip]:focus::after {
+        content: attr(data-tooltip);
+        position: absolute;
+        left: 0;
+        top: calc(100% + 0.35em);
+        z-index: 10;
+        width: max-content;
+        max-width: min(34rem, calc(100vw - 52px));
+        padding: 0.45em 0.65em;
+        border: 1px solid #777;
+        background: #fff;
+        color: #222;
+        font: 400 0.9rem/1.4 Georgia, "Times New Roman", serif;
+        text-align: left;
+        white-space: normal;
+        pointer-events: none;
+      }
+      .ai-disclosure {
+        margin-top: 2em;
+        font-size: 0.9em;
+      }
+      .ai-disclosure .ai-marker {
+        margin-left: 0;
+        cursor: inherit;
+      }
+
+      @media (max-width: 520px) {
+        main {
+          padding: 24px 18px 40px;
+        }
+        body {
+          font-size: 16px;
+        }
+      }
+      @media print {
+        main {
+          max-width: none;
+          padding: 0;
+        }
+        body {
+          font-size: 11pt;
+        }
+        h2 {
+          break-after: avoid;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>
+        <strong>TL;DR:</strong> I first expand on the alignment meter idea, and then
+        take a step back from the tool itself and consider
+        the respective roles of developers and AI agents. There are three
+        questions I would like to explore: 
+        <ul> 
+          <li> What information should developers
+        see while an agent is working</li> 
+          <li> How can agents help developers discover
+        and refine what they want </li> 
+          <li> How can these interactions contribute to
+        a developer's understanding of a project over time? </li> 
+        </ul>
+          I then discuss how
+        my experience building software with, and for materials science researchers has
+        shaped these questions and potential approachs in investigating them.
+      </p>
+
+
+
+      <section aria-labelledby="motivation">
+        <h2 id="motivation">Motivation</h2>
+        <p>
+          When I initially thought of an alignment meter, my concern was not
+          necessarily that an agent might diverge from my intended
+          implementation. That would happen even if another human were
+          implementing it. My concern was
+          <em>when I would become aware of that divergence</em>. I can wait for
+          the agent to finish, by which point subsequent decisions may depend on
+          an earlier questionable one, or I can continuously audit its work and
+          become the bottleneck myself.
+        </p>
+        <details>
+        <summary>An early mockup of the alignment meter</summary>
+        <div>
+          <p>
+            When I was initially thinking about this problem, I put together
+            the following mockup. The idea was to make consequential departures
+            from the developer's intent visible during execution, allowing the
+            developer to intervene without having to follow every action the
+            agent takes.
+          </p>
+
+          <figure style="margin: 1em 0;">
+            <a href="example-mockup.png" target="_blank" rel="noopener">
+              <img
+                src="example-mockup.png"
+                alt="Early alignment meter mockup showing an agent flagging
+                a potential conflict with the developer's intended constraints."
+                style="width: 100%; height: auto;"
+                loading="lazy"
+              />
+            </a>
+            <figcaption style="font-size: 0.85em; color: #555;">
+            </figcaption>
+          </figure>
+
+          <p>
+            I am less attached to the idea of an explicit alignment score
+            now, since it assumes that developer intent can be meaningfully
+            quantified. What I would like to retain is the idea of selectively
+            directing the developer's attention towards decisions where their
+            involvement could be valuable.
+          </p>
+        </div>
+      </details>
+        <p>
+          Assuming my understanding of what CLAI is and tries to do is correct, 
+          <a class="cite" href="#ref-1">[1]</a>, I would like to explore the
+          problem more broadly: 
+          <b> how can we decide which parts of software
+          development are worth involving the human in, and how can we make that
+          involvement productive without unnecessarily interrupting the agent? </b> 
+          <!-- In particular, I don't want to assume that divergence is undesirable -->
+          <!-- or that the developer necessarily has a fully formed idea of what they -->
+          <!-- want. -->
+        </p>
+        <details>
+          <summary>What I take away from CLAI</summary>
+          <div>
+            <p>
+              You mentioned that developers welcomed assistance gathering
+              evidence but wanted to inspect it themselves before making
+              consequential decisions. As I understand it, CLAI allows us
+              to specify which decisions warrant such involvement.
+              I think whether the nature and
+              intent of a task could help us determine
+              <b>when</b> such involvement would be valuable and
+              <b>what form</b> it should take, without requiring the developer
+              to explicitly specify this beforehand, is something worth working on. 
+              The alignment meter can be effectively understood as one of many possible implementation
+              of this idea.
+            </p>
+          </div>
+        </details>
+      </section>
+
+      <section aria-labelledby="information">
+        <h2 id="information">1. What information should developers see?</h2>
+        <p>
+          One frustration I have with many AI programming interfaces is that
+          they produce walls of text. Transforming that same text into a
+          visualization does not necessarily help, either. I think the more
+          fundamental question is
+          <strong
+            >what information I need to see, given what I am trying to
+            accomplish.</strong
+          >
+        </p>
+        <p>
+          Consider when you are optimizing an algorithm vs when you are designing a website: 
+          both are programming activities, but the evidence you would need to see to be confident 
+          about the how successfullness the task  
+          and the
+          way you would want to contribute to it are quite different.
+        </p>
+        <details>
+          <summary class="ai-disclosed-summary">
+           More details on this. <span class="ai-marker" tabindex="0" role="img" aria-label="AI assistance: I used AI-assistance to concretize the examples " data-tooltip="I used AI-assistance to concretize the examples.">!</span>
+          </summary>
+          <div>
+            <h3>Optimizing an algorithm</h3>
+            <p>
+              Suppose an agent replaces a brute-force nearest-neighbor search
+              with a k-d tree. An illustrative result might be a reduction in
+              execution time from 4.6 s to 1.2 s, at the cost of an additional
+              40 MB of memory. I would want to see the profiling evidence that
+              motivated the change, how these measurements scale with input
+              size, and the conditions under which the new approach stops being
+              beneficial. 
+            </p>
+            <h3>Designing a website</h3>
+            <p>
+              By contrast, when working on a visual design, I might not care
+              whether the agent chose RGB or hexadecimal color values, or used
+              Flexbox or Grid. I would rather compare layouts side by side,
+              resize the viewport, move elements around, and have those
+              interactions communicate my preferences to the agent. The
+              interface could allow me to participate in the design without
+              first translating every preference into natural language.
+            </p>
+          </div>
+        </details>
+        <p>
+          Funnily enough, I found similar concerns in Dr. Storey's discussion
+          of intent and cognitive debt <a class="cite" href="#ref-2">[2]</a>,
+          wherein making information
+          available is a different problem from making it useful to someone at
+          the moment they need it.
+        </p>
+        <p>
+          <strong>To summarize</strong> To what extent can the nature and intent of
+          a programming task inform the choice of evidence presented to a
+          developer, its representation, and the point at which it is presented?
+        </p>
+      </section>
+
+      <section aria-labelledby="intent">
+        <h2 id="intent">
+          2. How should developers participate in forming intent?
+        </h2>
+        <p>
+          The alignment meter assumes, at least implicitly, that there is an
+          intent against which we can compare an agent's behavior. However, I
+          don't always know what I want until I have tried something. For some
+          tasks, the purpose of writing code is to discover what the goal should
+          be or how best to achieve it.
+        </p>
+        <p>
+          I read through the work you mentioned you did with Dr Kery on exploratory programming and
+          recovering past analysis choices <a class="cite" href="#ref-3">[3]</a
+          ><a class="cite" href="#ref-4">[4]</a> which seems to offer a useful perspective
+          here, that being how AI agents can support this
+          process of exploration without prematurely settling on an
+          implementation, or making it unnecessarily difficult for the developer
+          to consider alternatives.
+        </p>
+        <details>
+          <summary>
+            How I understand the connection to exploratory programming
+          </summary>
+          <div>
+            <p>
+              If I understand it correctly, Variolite <a class="cite" href="#ref-3">[3]</a> and
+              Verdant <a class="cite" href="#ref-4">[4]</a> were developed
+              in a setting where the developer was responsible
+              for carrying out the exploration, however, now with AI agents
+              the exploration itself can be partially delegated.
+            </p>
+            <p>
+              I'm thinking about what role is best suited for the developer (the most optimal, as in, 
+              this division of roles between the developer and AI agent is primed for making progress, 
+              and one that the developer would actually want to partake in.) 
+              If generating alternatives becomes considerably cheaper,
+              when is it beneficial for the developer to participate in
+              deciding which alternatives to explore, and when is it
+              sufficient for them to evaluate the results? On one hand I think delegating
+              too much of this exploration, to some extent, could limit the creativity that 
+              a developer offers; c.f. the convex hull of ideas. 
+              <details>
+              <summary>The convex hull of ideas</summary>
+              <div>
+                <p>
+                  I came across this analogy in a blog post by Nestor Guillen
+                  <a class="cite" href="#ref-guillen">[N]</a>, which was later
+                  expanded upon by Álvaro Lozano-Robledo
+                  <a class="cite" href="#ref-lozano">[N+1]</a>.
+                  Imagine the existing body of mathematical ideas as points
+                  in some high-dimensional space. An AI model might combine
+                  techniques from two seemingly unrelated fields to solve
+                  a previously unsolved problem, while still operating within
+                  the convex hull of existing ideas.
+                </p>
+                <p>
+                  If we entertain this analogy, what happens as we exhaust
+                  the problems that are accessible within this hull?
+                  Further progress may require introducing fundamentally
+                  new concepts that expand the hull itself.
+                </p>
+                <p>
+                  I think a similar question can be posed about creativity
+                  in software development. If developers increasingly
+                  delegate exploration to agents and participate primarily
+                  in evaluating their outputs, what opportunities for
+                  developing new ideas might they lose in the process?
+                  Conversely, how could we leverage the agent's ability
+                  to explore a large space of possibilities to help the
+                  developer develop ideas they otherwise might not have?
+                </p>
+                <p>
+                  This is not to assume that AI cannot generate fundamentally
+                  new ideas, but this motivates my interest in designing
+                  a division of roles that makes effective use of the
+                  creative contributions of both parties.
+                </p>
+              </div>
+            </details>
+            </p>
+            <p>
+              For example, the developer might have a well-defined
+              objective and want the agent to implement it, or have an
+              incomplete objective and want help to resolve
+              decisions, or be exploring a problem and want the agent
+              to generate alternatives. 
+              A single task might also 
+              move between all three.
+            </p>
+          </div>
+        </details>
+        <p>
+          <strong>To summarize:</strong> How can an agent recognize when to execute
+          a developer's request and when to help the developer explore or refine
+          it? Can we support the latter without making routine, well-defined
+          tasks unnecessarily laborious?
+        </p>
+        <details>
+            <summary>
+              Why not let the developer simply specify whether they want
+              to explore or execute?
+            </summary>
+            <div>
+              <p>
+                This very well may be sufficient in many cases, and should be 
+                an important baseline against which to evaluate
+                any approach.
+              </p>
+              <p>
+                However, re-using the example of an agent asked to optimize
+                an algorithm; During implementation, the agent discovers
+                that the algorithm is optimal but that the primary bottleneck is from an architectural
+                decision. Now this becomes an opportunity to reconsider the design.
+                The developer could not necessarily have anticipated
+                this when giving the task.
+              </p>
+              <p>
+                There is some empirical support for viewing intent as
+                something that evolves throughout development. Tang et al.
+                <a class="cite" href="#ref-tang">[N+2]</a>, in their analysis
+                of 11,579 AI-assisted programming sessions, describe how
+                developers progressively refine their requirements through
+                interactions with coding agents.
+              </p>
+              <p>
+                I think the question is whether we can support these
+                transitions without requiring the developer to explicitly
+                manage every change in the division of responsibilities.
+                This relates to the broader problem of mixed-initiative
+                interaction
+                <a class="cite" href="#ref-horvitz">[N+3]</a>.
+                Whether doing so actually offers advantages over explicit
+                user control is something I'm actually not sure of myself. 
+              </p>
+            </div>
+          </details>
+      </section>
+
+      <section aria-labelledby="understanding">
+        <h2 id="understanding">
+          3. Does AI-assisted programming build lasting understanding?
+        </h2>
+        <p>
+          One benefit of manual programming, despite how laborious it can be, is
+          that repeatedly getting your hands dirty builds a mental model of how
+          a project's components fit together; a form of cognitive memoization,
+          if you will. I sometimes find that AI-assisted programming helps me
+          accomplish a task without developing an understanding that carries
+          over to subsequent tasks. Consequently, I find myself relying on the
+          tool again to recover context that I might otherwise have
+          internalized; although, this very well might be a skill-issue from my end. 
+        </p>
+        <p>
+          What I am concerned with here is not necessarily becoming a better
+          programmer in general, but becoming more capable of working within a
+          specific project over time. Can I identify a questionable design decision based on the priors, or
+          diagnose unexpected behavior without having to reconstruct my
+          understanding from scratch?
+        </p>
+        <p>
+          There is some evidence of a distinction between immediate programming
+          performance and learning <a class="cite" href="#ref-5">[5]</a
+          ><a class="cite" href="#ref-6">[6]</a
+          ><a class="cite" href="#ref-7">[7]</a>. However, my observation is
+          mostly anecdotal, and these studies do not directly establish the
+          longer-term effect of autonomous coding agents on project-specific
+          understanding.
+        </p>
+        <details>
+          <summary class="ai-disclosed-summary">Some relevant studies <span class="ai-marker" tabindex="0" role="img" aria-label="AI assistance: I used AI assistance for finding relevant studies and double-checking their findings." data-tooltip="I used AI assistance for finding relevant studies and double-checking their findings.">!</span></summary>
+          <div>
+            <ul>
+              <li>
+                Qiao et al. (2025) <a class="cite" href="#ref-5">[5]</a> found
+                that Copilot helped 18 graduate students complete brownfield
+                programming tasks faster and pass more tests, without a
+                corresponding improvement in code comprehension. This
+                establishes a short-term performance–comprehension gap.              </li>
+
+              <li>
+                Shen and Tamkin (2026)
+                <a class="cite" href="#ref-6">[6]</a> found that AI assistance
+                could impair learning an unfamiliar programming library.
+                Interaction patterns involving active cognitive engagement
+                preserved learning more effectively.               </li>
+              <li>
+                Kazemitabaar et al. (2023)
+                <a class="cite" href="#ref-7">[7]</a> found improved
+                begineer level programming performance with AI code generation,
+                without a significant reduction in subsequent
+                knowledge retention. Their participants also completed manual
+                code-modification exercises. 
+              </li>
+            </ul>
+          </div>
+        </details>
+        <p>
+          Of course, this assumes that the developer actually wants to build a
+          deeper understanding of the project. Sometimes completing a one-off
+          task is enough, and forcing someone to engage with every
+          implementation decision would defeat the purpose of using an agent. I
+          would like to understand when retaining knowledge is useful, and how
+          an interface might support it without imposing unnecessary effort.
+        </p>
+        <p>
+          <strong>To summarize:</strong> Can the design of developer–agent
+          interactions help developers accumulate project-specific understanding
+          across successive tasks while retaining the productivity benefits of
+          AI assistance?
+        </p>
+      </section>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">
+          4. How this connects to my experience in a research lab
+        </h2>
+        <p>
+          For the past year and a half, I have been developing a platform for
+          nanoparticle analysis alongside materials science researchers. Our
+          users are domain experts whose primary objective is to conduct
+          scientific research and to spend most of their time developing software (one-off jupyter notebooks and analysis scripts excluded)
+          . Working with my labmates
+          and beta testers made me aware of how much technical sophistication
+          users were willing to sacrifice in favor of a workflow they understood
+          and felt comfortable using.
+        </p>
+        <p>
+          A natural question is how AI changes the way domain
+          experts with limited programming experience evaluate generated code and how and in what ways they 
+          control they want over its implementation.
+        </p>
+        <details>
+          <summary>Questions I have begun asking my labmates</summary>
+          <div>
+            <p>
+              I have reached out to my colleagues to learn more about how their
+              workflows have changed with AI. Some of the questions I have asked
+              are:
+            </p>
+            <ul>
+              <li>
+                How has your experience writing scripts or working with
+                notebooks changed since you started using AI?
+              </li>
+              <li>
+                What kinds of technical tasks do you and your peers use AI for,
+                and when do you choose not to use it?
+              </li>
+              <li>
+                Have you used AI to understand or experiment with any of the
+                code in our nanoparticle analysis platform?
+              </li>
+            </ul>
+            <p>
+              I have not received responses yet unfortunately, but hopefully I'll 
+              have some insights for our call! 
+            </p>
+          </div>
+        </details>
+        <p>
+         <strong>To summarize:</strong> For a domain expert, the most important understanding worth preserving may be the
+          scientific assumptions behind an analysis. This is one reason I would not assume that an interface
+          useful to me as a software developer would be equally useful to them.
+        </p>
+      </section>
+
+      <section aria-labelledby="investigation">
+        <h2 id="investigation">5. How we might investigate these questions</h2>
+        <p>
+          I see these as related directions and I would be happy to narrow
+          the scope based on what we learn from developers and on your group's
+          ongoing work.
+        </p>
+        <ul>
+          <li>
+            <strong>Information presentation:</strong> Observe how developers
+            work with coding agents across different tasks, then prototype
+            task-dependent ways of presenting evidence.           </li>
+          <li>
+            <strong>Exploration and creativity:</strong> Compare interactions
+            that move directly toward an implementation with those that allow
+            developers to explore and compare alternatives.           </li>
+          <li>
+            <strong>Accumulation of understanding:</strong> Does performing successive
+            tasks in the same codebase given a divison of roles between the agent and the developer 
+           improve their long term comprehension. </li>
+        </ul>
+      </section>
+
+      <p class="ai-disclosure">
+        <strong>Use of AI:</strong> AI assistance was used in implementing this webpage and in the sections marked with a
+        <span class="ai-marker" role="img" aria-label="AI assistance">!</span>; if you hover over a marker I explain how AI was used in that section.
+      </p>
+
+      <section aria-labelledby="references">
+        <h2 id="references">References</h2>
+        <ol class="references">
+          <li id="ref-1">
+            A. Horvath, “CLAI: Understanding software built with AI,” current
+            research project, 2026. [Online]. Available:
+            <a href="https://amberhorvath.com/#current-projects"
+              >https://amberhorvath.com/#current-projects</a
+            >.
+          </li>
+          <li id="ref-2">
+            M.-A. Storey, “The Signs Are There, But We're Still Lost: How
+            projects can have low intent debt but high cognitive debt,” June 15,
+            2026. [Online]. Available:
+            <a href="https://margaretstorey.com/blog/2026/06/15/signs-but-lost/"
+              >https://margaretstorey.com/blog/2026/06/15/signs-but-lost/</a
+            >.
+          </li>
+          <li id="ref-3">
+            M. B. Kery, A. Horvath, and B. A. Myers, “Variolite: Supporting
+            Exploratory Programming by Data Scientists,” in
+            <i
+              >Proceedings of the 2017 CHI Conference on Human Factors in
+              Computing Systems</i
+            >, 2017. doi:
+            <a href="https://doi.org/10.1145/3025453.3025626"
+              >10.1145/3025453.3025626</a
+            >.
+          </li>
+          <li id="ref-4">
+            M. B. Kery, B. E. John, P. O'Flaherty, A. Horvath, and B. A. Myers,
+            “Towards Effective Foraging by Data Scientists to Find Past Analysis
+            Choices,” in
+            <i
+              >Proceedings of the 2019 CHI Conference on Human Factors in
+              Computing Systems</i
+            >, 2019. doi:
+            <a href="https://doi.org/10.1145/3290605.3300322"
+              >10.1145/3290605.3300322</a
+            >.
+          </li>
+          <li id="ref-5">
+            Y. Qiao, C. Hundhausen, S. Haque, and M. I. H. Shihab,
+            “Comprehension-Performance Gap in GenAI-Assisted Brownfield
+            Programming: A Replication and Extension,”
+            <i>arXiv preprint arXiv:2511.02922</i>, 2025.
+            <a href="https://arxiv.org/abs/2511.02922"
+              >https://arxiv.org/abs/2511.02922</a
+            >.
+          </li>
+          <li id="ref-6">
+            J. H. Shen and A. Tamkin, “How AI Impacts Skill Formation,”
+            <i>arXiv preprint arXiv:2601.20245</i>, 2026.
+            <a href="https://arxiv.org/abs/2601.20245"
+              >https://arxiv.org/abs/2601.20245</a
+            >.
+          </li>
+          <li id="ref-7">
+            M. Kazemitabaar, J. Chow, C. K. T. Ma, B. J. Ericson, D. Weintrop,
+            and T. Grossman, “Studying the Effect of AI Code Generators on
+            Supporting Novice Learners in Introductory Programming,” in
+            <i
+              >Proceedings of the 2023 CHI Conference on Human Factors in
+              Computing Systems</i
+            >, 2023. doi:
+            <a href="https://doi.org/10.1145/3544548.3580919"
+              >10.1145/3544548.3580919</a
+            >.
+          </li>
+          <li id="ref-guillen">
+              N. Guillen, “Happy, those able to know the causes of things,”
+              <i>What's New</i>, Sep. 13, 2026.
+              <a href="https://terrytao.wordpress.com/2026/09/13/happy-those-able-to-know-the-causes-of-things/">
+                Link
+              </a>.
+            </li>
+
+            <li id="ref-lozano">
+              Á. Lozano-Robledo, “What should we tell our students?”
+              <i>What's New</i>, Oct. 8, 2026.
+              <a href="https://terrytao.wordpress.com/2026/10/08/what-should-we-tell-our-students/">
+                Link
+              </a>.
+            </li>
+
+            <li id="ref-tang">
+              N. Tang et al., “Programming by Chat: A Large-Scale
+              Behavioral Analysis of 11,579 Real-World AI-Assisted IDE
+              Sessions,” in <i>Proc. IEEE/ACM International Conference
+              on Automated Software Engineering (ASE)</i>,
+              2026, pp. 588–600.
+              <a href="https://doi.org/10.1145/3832783.3834377">DOI</a>.
+            </li>
+
+            <li id="ref-horvitz">
+              E. Horvitz, “Principles of Mixed-Initiative User Interfaces,”
+              in <i>Proc. ACM SIGCHI Conference on Human Factors in
+              Computing Systems (CHI)</i>, 1999, pp. 159–166.
+              <a href="https://doi.org/10.1145/302979.303030">DOI</a>.
+            </li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
