@@ -1,3 +1,7 @@
+## 2026/12/13
+
+- [4:53am] [The Manhattan Project: An Interactive History](https://www.osti.gov/opennet/manhattan-project-history/Resources/about.htm)
+
 ## 2026/12/05
 
 - [8:52pm] Have you ever asked yourself "But what does mass _really_ mean?"? These might help:
