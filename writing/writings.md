@@ -1,4 +1,4 @@
-### [Reserch proposal for Dr Horvarth](documents/research-statement-p.html)
+### [Notes on how developers and AI agent should interact](documents/research-statement-p.html)
 
 ### [Who needs a runtime?](documents/who-needs-a-runtime.html)
 
