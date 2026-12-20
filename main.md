@@ -1,7 +1,8 @@
 ## 2026/12/19
 
-- [9:37pm] [Hallmarks of a new era in mitochondrial biochemistry](https://pmc.ncbi.nlm.nih.gov/articles/PMC3877752/) (2013)
+- Each of the ~30 trillion cells within a human body is it's own, complete, industrial town. I will not elaborate further. This is quite flabberghasting.
 - [9:54pm] [Incorporation of photosynthetically active algal chloroplasts in cultured mammalian cells towards photosynthesis in animals](https://www.jstage.jst.go.jp/article/pjab/100/9/100_pjab.100.035/_article) (2024)
+- [9:37pm] [Hallmarks of a new era in mitochondrial biochemistry](https://pmc.ncbi.nlm.nih.gov/articles/PMC3877752/) (2013)
 
 ## 2026/12/13
 
