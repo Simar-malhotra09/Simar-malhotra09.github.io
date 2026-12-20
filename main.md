@@ -1,6 +1,7 @@
 ## 2026/12/19
 
 - [9:37pm] [Hallmarks of a new era in mitochondrial biochemistry](https://pmc.ncbi.nlm.nih.gov/articles/PMC3877752/) (2013)
+- [9:54pm] [Incorporation of photosynthetically active algal chloroplasts in cultured mammalian cells towards photosynthesis in animals](https://www.jstage.jst.go.jp/article/pjab/100/9/100_pjab.100.035/_article) (2024)
 
 ## 2026/12/13
 
