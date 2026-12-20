@@ -1,3 +1,7 @@
+## 2026/12/19
+
+- [9:37pm] [Hallmarks of a new era in mitochondrial biochemistry](https://pmc.ncbi.nlm.nih.gov/articles/PMC3877752/) (2013)
+
 ## 2026/12/13
 
 - [4:53am] [The Manhattan Project: An Interactive History](https://www.osti.gov/opennet/manhattan-project-history/Resources/about.htm)
