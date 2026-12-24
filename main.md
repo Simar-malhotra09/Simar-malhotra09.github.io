@@ -1,3 +1,13 @@
+## 2026/12/24
+
+- [1:51pm] Some resources I used when writing my statement of purpose for grad school; some of these are specific, but I can back that the advice translates well to most grad school levels and programs.
+  - [i1] [Applying to Ph.D. Programs in Computer Science](https://www.cs.cmu.edu/~harchol/gradschooltalk.pdf#page=2.57)
+  - [i1] [MIT's annotated SOP #1](https://mitcommlab.mit.edu/eecs/wp-content/uploads/sites/6/2016/09/EE-grad-school-personal-statement-annotated-example.pdf)
+  - [i1] [MIT's annotated SOP #2](https://mitcommlab.mit.edu/eecs/wp-content/uploads/sites/6/2016/09/EE-grad-school-personal-statement-annotated-example.pdf)
+  - [i1] [MIT's annotated SOP #3](https://mitcommlab.mit.edu/eecs/wp-content/uploads/sites/6/2016/09/CS-grad-school-personal-statement-annotated-example.pdf)
+  - [i1] [MIT's general advice](https://mitcommlab.mit.edu/eecs/commkit/graduate-school-statement-of-purpose/)
+  - [i1] [Advice on writing a Ph.D. statement of purpose for CMU](https://www.cs.cmu.edu/~aldrich/essay-advice.html)
+
 ## 2026/12/19
 
 - Each of the ~30 trillion cells within a human body is it's own, complete, industrial town. I will not elaborate further. This is quite flabberghasting.
