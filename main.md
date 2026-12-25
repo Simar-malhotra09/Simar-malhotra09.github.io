@@ -1,3 +1,8 @@
+## 2026/12/25
+
+- [9:53am] [Amyotrophic Lateral Sclerosis;Toshiyuki Araki, MD, PhD.](https://www.ncbi.nlm.nih.gov/books/NBK573426/) (2021)
+- [i1] [Glial Brain Cells, Long in Neurons’ Shadow, Reveal Hidden Powers](https://www.quantamagazine.org/glial-brain-cells-long-in-neurons-shadow-reveal-hidden-powers-20200127/) (2020)
+
 ## 2026/12/24
 
 - [1:51pm] Some resources I used when writing my statement of purpose for grad school; some of these are specific, but I can back that the advice translates well to most grad school levels and programs.
