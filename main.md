@@ -2,6 +2,8 @@
 
 - [9:53am] [Amyotrophic Lateral Sclerosis;Toshiyuki Araki, MD, PhD.](https://www.ncbi.nlm.nih.gov/books/NBK573426/) (2021)
 - [i1] [Glial Brain Cells, Long in Neurons’ Shadow, Reveal Hidden Powers](https://www.quantamagazine.org/glial-brain-cells-long-in-neurons-shadow-reveal-hidden-powers-20200127/) (2020)
+- [i1] [Motor neurons and the generation of spinal motor neuron diversity](https://www.frontiersin.org/journals/cellular-neuroscience/articles/10.3389/fncel.2014.00293/full) (2014)
+- [i2][Glutamate: The Master Neurotransmitter and Its Implications in Chronic Stress and Mood Disorders](https://www.frontiersin.org/journals/human-neuroscience/articles/10.3389/fnhum.2021.722323/full) (2021)
 
 ## 2026/12/24
 
